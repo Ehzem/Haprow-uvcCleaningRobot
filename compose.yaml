@@ -16,7 +16,12 @@ services:
     stdin_open: true
     tty: true
     environment:
+      DISPLAY: ${DISPLAY}
+      XAUTHORITY: ${XAUTHORITY}
       ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
       GZ_PARTITION: ${GZ_PARTITION:-addison_docker}
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY}:${XAUTHORITY}:ro
     command: ["bash"]

@@ -111,6 +111,30 @@ Stop each `hz` or `tf2_echo` command with Ctrl+C before running the next one.
 If a sensor has no data, check that Gazebo is playing and use `gz topic -l`
 to see whether the corresponding Gazebo topic is present.
 
+## Stereo RTAB-Map SLAM
+
+The UVC model publishes a calibrated stereo pair and odometry that can be
+used by RTAB-Map. Build the workspace with the declared `rtabmap_ros`
+dependency, then start the simulator and SLAM in separate terminals:
+
+```bash
+ros2 launch yahboom_rosmaster_gazebo operating_theatre.launch.py
+ros2 launch yahboom_rosmaster_gazebo stereo_rtabmap.launch.py
+```
+
+The SLAM launch consumes `/stereo/left/image`, `/stereo/right/image`, both
+stereo `camera_info` topics, `/odom`, and the robot TF tree. The simulation
+uses zero lens distortion, so the camera image topics are remapped to
+RTAB-Map's `image_rect` inputs. A new database is written to
+`~/.ros/rtabmap_stereo.db`; choose another file with
+`database_path:=/path/to/map.db`.
+
+For a headless run, disable the RTAB-Map GUI:
+
+```bash
+ros2 launch yahboom_rosmaster_gazebo stereo_rtabmap.launch.py visualization:=false
+```
+
 ## UVC model
 
 `uvc_robot_description/urdf/robots/uvc_robot.urdf` and

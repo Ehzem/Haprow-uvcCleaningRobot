@@ -17,6 +17,7 @@
   <depend>ros_gz_bridge</depend>
   <depend>ros_gz_image</depend>
   <depend>ros_gz_sim</depend>
+  <exec_depend>rtabmap_ros</exec_depend>
   <depend>ros2_control</depend>
   <depend>ros2_controllers</depend>
   <depend>trajectory_msgs</depend>
