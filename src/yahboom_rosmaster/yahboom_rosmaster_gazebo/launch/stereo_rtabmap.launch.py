@@ -55,6 +55,14 @@ def generate_launch_description():
                 "Vis/MaxFeatures": "1000",
                 "Reg/Strategy": "0",
                 "Optimizer/Strategy": "0",
+                # Build the 2D occupancy grid from the stereo-derived depth.
+                "Grid/FromDepth": "true",
+                "Grid/MapFrameProjection": "true",
+                "Grid/CellSize": "0.05",
+                "Grid/RangeMax": "5.0",
+                "Grid/MinGroundHeight": "-0.10",
+                "Grid/MaxGroundHeight": "0.30",
+                "Grid/MaxObstacleHeight": "2.0",
             }],
             remappings=[
                 ("left/image_rect", "/stereo/left/image"),

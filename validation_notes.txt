@@ -1,0 +1,24 @@
+VALIDATION NOTES - first MATLAB implementation
+
+Full MATLAB/Octave execution: NOT performed (neither runtime installed).
+MATLAB syntax: parsed without errors using tree-sitter-matlab 1.3.1 and
+  tree-sitter 0.25.2. Syntax parsing is not a substitute for MATLAB execution.
+Independent Python numerical checks:
+- 5 explicit ray-box cases: pass, including near-face endpoint exclusion,
+  blocked far face and parallel rays.
+- 100 random ray-box cases against independent dense segment sampling: pass.
+- 5 triangular/trapezoidal profiles: integrated velocity equals segment length.
+- Finite-line quadrature, 12 segments: 0.900621722 W/m^2.
+  24 segments: 0.900318052 W/m^2; reference integral: 0.900216950 W/m^2.
+  Refining segment count reduced quadrature error.
+- All 476 default collision-free navigation cells belong to one component.
+- Independent orientation-state routing check: 268 sweep waypoints, 439 adjacent route steps, 109.75 m. Every waypoint reached; no blocked cells crossed.
+  Tie-breaking differs between Python heap and MATLAB dense frontier, so
+  this is a geometry/algorithm check, not a measured MATLAB path result.
+MATLAB function also runs built-in geometry/unit/motion assertions, plus
+  post-run checks for nonnegative finite dose, monotonic time and correction
+  not decreasing accumulated dose.
+
+Next validation: run result = uvc_dose_simulation in MATLAB. Return any error
+message with line number, or the generated mission_summary.csv,
+surface_metrics.csv and figures. Numerical dose results have NOT been invented.
