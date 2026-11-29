@@ -60,7 +60,7 @@ RUN if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init
 RUN chown -R itadmin:itadmin /home/itadmin/addison_ws
 
 USER itadmin
-ARG BUILD_JOBS=2
+ARG BUILD_JOBS=1
 # Never reuse host build/install products; compile every source package here.
 RUN source /opt/ros/jazzy/setup.bash \
     && CMAKE_BUILD_PARALLEL_LEVEL="${BUILD_JOBS}" MAKEFLAGS="-j${BUILD_JOBS}" \

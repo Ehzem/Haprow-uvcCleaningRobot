@@ -346,6 +346,24 @@ The host helper above handles this in a disposable container without needing a
 new image build. For future fresh images, the Dockerfile also includes the
 `matlab_kinematics/` directory; MATLAB itself is not installed in the image.
 
+## Building on a low-memory laptop
+
+ORB-SLAM3 and its C++ dependencies can use several gigabytes of memory while
+compiling. Close other applications before building, and ensure the host has
+at least 8 GB of swap available. Monitor memory in another terminal with:
+
+```bash
+free -h -s 2
+```
+
+The default build parallelism is one job (`BUILD_JOBS=1`) to keep peak memory low.
+On machines with 16 GB+ RAM, override it:
+`sudo env BUILD_JOBS=4 docker compose build`
+
+Editing files under `docker/` (test and helper scripts) reuses the cached build and
+rebuilds in seconds. Editing anything under `src/` recompiles the whole workspace,
+including ORB-SLAM3, so expect a long build.
+
 ## Record CPU utilization during the experiment
 
 Start a CPU recorder in a third terminal **before** building/launching the
