@@ -57,15 +57,7 @@ RUN if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init
     && rosdep check --from-paths src --ignore-src --rosdistro jazzy \
     && rm -rf /var/lib/apt/lists/*
 
-COPY docker/environment.bash /etc/addison_ws.bash
-COPY docker/entrypoint.sh /usr/local/bin/workspace-entrypoint
-COPY docker/tmux.sh /usr/local/bin/workspace-tmux
-COPY docker/smoke-test.sh /usr/local/bin/workspace-smoke-test
-COPY docker/smoke-test.py /usr/local/lib/addison-smoke-test.py
-RUN chmod +x /usr/local/bin/workspace-entrypoint /usr/local/bin/workspace-tmux \
-      /usr/local/bin/workspace-smoke-test \
-    && printf '\nsource /etc/addison_ws.bash\n' >> /home/itadmin/.bashrc \
-    && chown -R itadmin:itadmin /home/itadmin/addison_ws
+RUN chown -R itadmin:itadmin /home/itadmin/addison_ws
 
 USER itadmin
 ARG BUILD_JOBS=2
@@ -83,6 +75,16 @@ RUN source /opt/ros/jazzy/setup.bash \
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends gh \
     && rm -rf /var/lib/apt/lists/*
+COPY docker/environment.bash /etc/addison_ws.bash
+COPY docker/entrypoint.sh /usr/local/bin/workspace-entrypoint
+COPY docker/tmux.sh /usr/local/bin/workspace-tmux
+COPY docker/smoke-test.sh /usr/local/bin/workspace-smoke-test
+COPY docker/smoke-test.py /usr/local/lib/addison-smoke-test.py
+COPY docker/monocular-slam-test.sh /usr/local/bin/workspace-monocular-slam-test
+COPY docker/monocular-slam-test.py /usr/local/lib/addison-monocular-slam-test.py
+RUN chmod +x /usr/local/bin/workspace-entrypoint /usr/local/bin/workspace-tmux \
+      /usr/local/bin/workspace-smoke-test /usr/local/bin/workspace-monocular-slam-test \
+    && printf '\nsource /etc/addison_ws.bash\n' >> /home/itadmin/.bashrc
 COPY docker/connect-github.py /usr/local/bin/workspace-connect-github
 COPY docker/record_cpu.py /usr/local/bin/workspace-record-cpu
 RUN chmod +x /usr/local/bin/workspace-connect-github /usr/local/bin/workspace-record-cpu
