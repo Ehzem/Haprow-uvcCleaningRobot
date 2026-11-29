@@ -608,4 +608,62 @@
       </camera>
     </sensor>
   </gazebo>
+
+  <!-- MONOCULAR RGB-D CAMERA -->
+  <link name="mono_camera_link">
+    <visual name="mono_camera_housing">
+      <origin xyz="-0.03 0 0"/>
+      <geometry>
+        <box size="0.055 0.05 0.05"/>
+      </geometry>
+      <material name="camera_housing">
+        <color rgba="0.58 0.62 0.67 1"/>
+      </material>
+    </visual>
+    <visual name="mono_camera_lens">
+      <origin xyz="-0.0025 0 0" rpy="0 1.57079632679 0"/>
+      <geometry>
+        <cylinder radius="0.013" length="0.005"/>
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.13 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="mono_camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="mono_camera_link"/>
+    <origin xyz="0.270 0 1.940" rpy="0 0 0"/>
+  </joint>
+
+  <link name="mono_camera_optical_frame"/>
+
+  <joint name="mono_camera_optical_joint" type="fixed">
+    <parent link="mono_camera_link"/>
+    <child link="mono_camera_optical_frame"/>
+    <origin xyz="0 0 0"
+            rpy="-1.57079632679 0 -1.57079632679"/>
+  </joint>
+
+  <gazebo reference="mono_camera_link">
+    <sensor name="mono_rgbd_camera" type="rgbd_camera">
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <update_rate>5</update_rate>
+      <gz_frame_id>mono_camera_optical_frame</gz_frame_id>
+      <topic>mono/rgbd</topic>
+      <camera name="mono_rgbd_sensor">
+        <horizontal_fov>1.22173</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>360</height>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>20</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
 </robot>

@@ -35,6 +35,18 @@ ENV ROS_WORKSPACE=/home/itadmin/addison_ws \
 WORKDIR /home/itadmin/addison_ws
 COPY --chown=itadmin:itadmin src/ ./src/
 
+# ORB-SLAM3 monocular ROS 2 driver. Pin the wrapper so simulation builds are
+# reproducible; its ORB-SLAM3 core is included as a git submodule.
+ARG ORB_SLAM3_ROS_COMMIT=5f697268f1ea821e41173dccb796fae5ba3a973a
+RUN git clone --recurse-submodules https://github.com/clydemcqueen/orb_slam3_ros.git /tmp/orb_slam3_ros \
+    && cd /tmp/orb_slam3_ros \
+    && git checkout "${ORB_SLAM3_ROS_COMMIT}" \
+    && git submodule update --init --recursive \
+    && cp -a orb_slam3_bringup orb_slam3_msgs orb_slam3_ros /home/itadmin/addison_ws/src/ \
+    && tar -xvf /home/itadmin/addison_ws/src/orb_slam3_ros/modules/ORB_SLAM3/Vocabulary/ORBvoc.txt.tar.gz \
+       -C /home/itadmin/addison_ws/src/orb_slam3_ros/modules/ORB_SLAM3/Vocabulary \
+    && rm -rf /tmp/orb_slam3_ros
+
 # Resolve all packages, including navigation, docking, control and test tools.
 # Fail the build on unresolved dependencies instead of producing a partial image.
 RUN if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init; fi \
