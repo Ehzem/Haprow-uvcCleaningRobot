@@ -424,18 +424,6 @@
     <child link="laser_frame" />
     <origin xyz=".39 0 .34" />
   </joint>
-  <link name="imu_link">
-    <inertial>
-      <origin xyz="0 0 0" />
-      <mass value="0.01" />
-      <inertia ixx="1e-05" iyy="1e-05" izz="1e-05" ixy="0" ixz="0" iyz="0" />
-    </inertial>
-  </link>
-  <joint name="imu_link_joint" type="fixed">
-    <parent link="base_link" />
-    <child link="imu_link" />
-    <origin xyz=".10 0 .20" />
-  </joint>
   <gazebo reference="laser_frame">
     <sensor name="uvc_lidar" type="gpu_lidar">
       <topic>/scan</topic>
@@ -457,14 +445,6 @@
           <resolution>.01</resolution>
         </range>
       </ray>
-    </sensor>
-  </gazebo>
-  <gazebo reference="imu_link">
-    <sensor name="uvc_imu" type="imu">
-      <topic>/imu/data</topic>
-      <gz_frame_id>imu_link</gz_frame_id>
-      <update_rate>50</update_rate>
-      <always_on>true</always_on>
     </sensor>
   </gazebo>
   <gazebo>
