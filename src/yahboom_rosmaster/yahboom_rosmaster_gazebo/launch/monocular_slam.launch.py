@@ -5,7 +5,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.conditions import UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -29,20 +29,24 @@ def generate_launch_description():
         DeclareLaunchArgument('yaw', default_value='0.0'),
         DeclareLaunchArgument(
             'world',
-            default_value=os.path.join(
-                gazebo_share, 'worlds', 'operating_theatre_textured.world')),
+            default_value='operating_theatre_textured.world'),
     ]
 
-    # Copied from operating_theatre.launch.py (a05e0b7921da7b32302fa289c4ea524baf883e5c); keep in sync.
-    gazebo_actions = [
-        AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(gazebo_share, 'models')),
-        IncludeLaunchDescription(
+    def start_gazebo_with_resolved_world(context):
+        world_value = LaunchConfiguration('world').perform(context)
+        world_path = (world_value if os.path.isabs(world_value) else
+                      os.path.join(gazebo_share, 'worlds', world_value))
+        return [IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(gz_package, 'launch/gz_sim.launch.py')),
             launch_arguments={
-                'gz_args': [
-                    '-r -s -v 3 ', LaunchConfiguration('world')],
+                'gz_args': ['-r -s -v 3 ', world_path],
             }.items(),
-        ),
+        )]
+
+    # Copied from operating_theatre.launch.py (a05e0b7...); keep in sync.
+    gazebo_actions = [
+        AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(gazebo_share, 'models')),
+        OpaqueFunction(function=start_gazebo_with_resolved_world),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(gz_package, 'launch/gz_sim.launch.py')),
             launch_arguments={'gz_args': '-g'}.items(),
