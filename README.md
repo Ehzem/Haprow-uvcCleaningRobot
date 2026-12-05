@@ -346,6 +346,112 @@ The host helper above handles this in a disposable container without needing a
 new image build. For future fresh images, the Dockerfile also includes the
 `matlab_kinematics/` directory; MATLAB itself is not installed in the image.
 
+## Running a monocular SLAM trial in your own theatre
+
+The monocular launch accepts the existing spawn arguments `x`, `y`, `z` and
+`yaw`, plus a `world` value. The default world is
+`operating_theatre_textured.world`. A bare world filename is resolved from the
+Gazebo package's `worlds/` directory; an absolute path is passed through.
+
+### Start a GUI-enabled container — host terminal
+
+Grant local Docker display access and start the workspace with the display and
+GPU-device flags:
+
+```bash
+xhost +local:docker
+sudo docker compose run --rm \
+  -e DISPLAY="$DISPLAY" \
+  -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+  --device /dev/dri \
+  workspace bash
+```
+
+If the theatre world or model is not in the image, either rebuild the image, or
+copy the files into both the source and installed package-share locations:
+
+```bash
+docker cp my_world.world CONTAINER:/home/itadmin/addison_ws/src/yahboom_rosmaster/yahboom_rosmaster_gazebo/worlds/
+docker cp my_world.world CONTAINER:/home/itadmin/addison_ws/install/yahboom_rosmaster_gazebo/share/yahboom_rosmaster_gazebo/worlds/
+```
+
+Inside the container, source the workspace and launch Gazebo and monocular
+ORB-SLAM3. Replace the world path and spawn values as needed:
+
+```bash
+source /etc/addison_ws.bash
+ros2 launch yahboom_rosmaster_gazebo monocular_slam.launch.py \
+  world:=operating_theatre_realistic.world \
+  x:=0.0 y:=0.0 z:=0.02 yaw:=0.0
+```
+
+Keep that launch running in one tab. In another tab, start a manual trial:
+
+```bash
+source /etc/addison_ws.bash
+bash scripts/run_slam_trial.sh RUN_NAME
+```
+
+The script starts the recorder and CPU profiler together. In manual mode it
+prints the teleoperation command and records until Ctrl+C. The `--auto` mode
+runs the fixed 50-second pattern and is valid only for the default theatre
+spawn pose:
+
+Keep `run_slam_trial.sh`, `slam_eval_recorder.py` and `cpu_profile.sh` in the
+same directory inside the container, for example `/home/itadmin/`.
+
+```bash
+bash scripts/run_slam_trial.sh RUN_NAME --auto
+```
+
+`--seconds N` sets the CPU-profile duration. The auto motion pattern itself is
+fixed. The wrapper always sends a zero `/cmd_vel` on exit because Gazebo
+DiffDrive retains the last command.
+
+The recorder defaults assume the mono camera is offset from `base_footprint` by
+`cam_x 0.270` and `cam_z 1.940`. If the camera is moved, override them when
+starting the recorder with `-p cam_x:=... -p cam_z:=...`.
+
+Operating theatre model credit: from GrabCAD, "Operation Theater" by Hassan Ali, https://grabcad.com/library/operation-theater-1
+
+### Driving the robot
+
+- **Teleop:** in a separate container tab, run
+  `ros2 run teleop_twist_keyboard teleop_twist_keyboard` while
+  `run_slam_trial.sh RUN_NAME` records in manual mode.
+- **Autonomous waypoints:** while `run_slam_trial.sh RUN_NAME` records in
+  manual mode, run:
+  `python3 ~/waypoint_driver.py --ros-args -p use_sim_time:=false -p waypoints:="1.5,-1.5; 3.0,-1.5; 3.0,1.5; 1.5,1.5"`.
+  Press Ctrl+C in the trial tab once the driver prints `Route complete`.
+
+Waypoint coordinates are world coordinates. Keep the straight line between
+points clear, maintain at least 0.6 m from walls and furniture, and pass
+`spawn_x`, `spawn_y` and `spawn_yaw` if the robot is not spawned at the origin.
+Copy `waypoint_driver.py` to `/home/itadmin/` with the other trial scripts.
+
+Before leaving the disposable container, copy the results out. Because the
+container is started with `--rm`, results left inside it are lost when it exits:
+
+```bash
+docker cp CONTAINER:/home/itadmin/RUN_NAME ./RUN_NAME
+python3 scripts/analyse_slam_run.py ./RUN_NAME
+```
+
+The analysis produces ATE RMSE after Sim(3) alignment, translational RPE per
+1 m, rotational RPE in degrees per 1 m, tracking statistics, map-point output,
+and CPU usage per process.
+
+Known limitations:
+
+- Monocular SLAM needs texture and parallax. Untextured walls may never
+  initialise; that is a valid result to record.
+- Monocular scale is arbitrary until Sim(3) alignment.
+- The smoke test currently fails on this branch because it expects `/imu/data`,
+  which was intentionally removed.
+- The reference trajectory is noise-free Gazebo wheel odometry.
+- `/clock` is not bridged by `monocular_slam.launch.py`; nodes using sim-time
+  timers must run with `use_sim_time:=false`.
+
 ## Building on a low-memory laptop
 
 ORB-SLAM3 and its C++ dependencies can use several gigabytes of memory while
