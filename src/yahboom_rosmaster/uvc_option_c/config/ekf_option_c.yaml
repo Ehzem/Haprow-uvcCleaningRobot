@@ -1,0 +1,40 @@
+# Option C: wheel odometry + stereo F2M visual odometry fused by an EKF. No IMU.
+# Only velocities are fused (vx, vy, vyaw), so the two sources are not double-counted
+# as absolute poses. Global drift is corrected by RTAB-Map (map -> odom), never fed back here.
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    frequency: 30.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+    publish_tf: true
+    print_diagnostics: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # [x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az]
+    # Wheel odometry (covariance added by wheel_odom_covariance).
+    # vy is fused as ~0 because a differential drive cannot move sideways.
+    odom0: /wheel/odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, true,
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_differential: false
+
+    # Stereo F2M visual odometry from rtabmap_odom/stereo_odometry.
+    odom1: /stereo/vo
+    odom1_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, true,
+                   false, false, false]
+    odom1_queue_size: 10
+    odom1_differential: false
+    # Reject visual odometry spikes that disagree strongly with the filter.
+    odom1_twist_rejection_threshold: 5.0

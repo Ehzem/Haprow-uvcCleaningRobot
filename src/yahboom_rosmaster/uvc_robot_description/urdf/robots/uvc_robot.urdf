@@ -479,7 +479,7 @@
   <joint name="left_camera_joint" type="fixed">
     <parent link="base_link"/>
     <child link="left_camera_link"/>
-    <origin xyz="0.29 0.075 1.92815" rpy="0 0 0"/>
+    <origin xyz="0.29 0.075 1.92815" rpy="0 0.541052 0"/>
   </joint>
 
   <link name="left_camera_optical_frame"/>
@@ -495,7 +495,7 @@
     <sensor name="left_camera" type="camera">
       <always_on>true</always_on>
       <visualize>true</visualize>
-      <update_rate>5</update_rate>
+      <update_rate>15</update_rate>
       <topic>/stereo/left/image</topic>
       <gz_frame_id>left_camera_optical_frame</gz_frame_id>
       <camera name="left_camera_sensor">
@@ -539,7 +539,7 @@
   <joint name="right_camera_joint" type="fixed">
     <parent link="base_link"/>
     <child link="right_camera_link"/>
-    <origin xyz="0.29 -0.075 1.92815" rpy="0 0 0"/>
+    <origin xyz="0.29 -0.075 1.92815" rpy="0 0.541052 0"/>
   </joint>
 
   <link name="right_camera_optical_frame"/>
@@ -555,7 +555,7 @@
     <sensor name="right_camera" type="camera">
       <always_on>true</always_on>
       <visualize>true</visualize>
-      <update_rate>5</update_rate>
+      <update_rate>15</update_rate>
       <topic>/stereo/right/image</topic>
       <gz_frame_id>right_camera_optical_frame</gz_frame_id>
       <camera name="right_camera_sensor">

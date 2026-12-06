@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<!-- Visual-only texture overlays for stereo matching. Added for Option C;
+     the original operating_theatre model is unchanged. No collisions here. -->
+<sdf version="1.9">
+  <model name="operating_theatre_textures">
+    <static>true</static>
+    <link name="textures">
+      <visual name="left_panel">
+        <pose>-3.8950 -0.1300 1.3150 0 0 0</pose>
+        <geometry><box><size>0.0100 5.9000 2.5700</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://operating_theatre_textures/materials/textures/wall_left.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="back_a_panel">
+        <pose>-1.5950 2.8300 1.3150 0 0 0</pose>
+        <geometry><box><size>4.5900 0.0100 2.5700</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://operating_theatre_textures/materials/textures/wall_back.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="back_b_panel">
+        <pose>2.9150 2.8300 1.3150 0 0 0</pose>
+        <geometry><box><size>1.9100 0.0100 2.5700</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://operating_theatre_textures/materials/textures/wall_back.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="right_panel">
+        <pose>4.1900 -0.1300 1.3150 0 0 0</pose>
+        <geometry><box><size>0.0100 5.9000 2.5700</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://operating_theatre_textures/materials/textures/wall_right.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="front_a_panel">
+        <pose>-2.3550 -3.0900 1.3150 0 0 0</pose>
+        <geometry><box><size>3.0700 0.0100 2.5700</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://operating_theatre_textures/materials/textures/wall_front.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="front_b_panel">
+        <pose>2.5000 -3.0900 1.3150 0 0 0</pose>
+        <geometry><box><size>3.3600 0.0100 2.5700</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://operating_theatre_textures/materials/textures/wall_front.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="floor_panel">
+        <pose>0.1450 -0.1300 0.0020 0 0 0</pose>
+        <geometry><box><size>8.0900 5.9300 0.0020</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://operating_theatre_textures/materials/textures/floor.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

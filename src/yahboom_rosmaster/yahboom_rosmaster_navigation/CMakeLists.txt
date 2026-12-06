@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
 find_package(navigation2 REQUIRED)
 find_package(nav2_bringup REQUIRED)
 find_package(rclcpp REQUIRED)
@@ -41,6 +42,7 @@ install(PROGRAMS
   scripts/assisted_teleoperation.py
   scripts/nav_to_pose.py
   scripts/test_nav_to_pose.py
+  scripts/uvc_boustrophedon_planner.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
