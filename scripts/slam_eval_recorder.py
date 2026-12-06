@@ -22,6 +22,7 @@ import os
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.clock import Clock
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import PointCloud2
@@ -77,14 +78,16 @@ class SlamEvalRecorder(Node):
         self.create_subscription(SlamStatus, '/orb_slam3/slam_status', self.on_status, 50)
         self.create_subscription(PoseStamped, '/orb_slam3/camera_pose', self.on_pose, 50)
         self.create_subscription(PointCloud2, '/orb_slam3/map_points', self.on_cloud, 5)
-        self.create_timer(5.0, self.periodic_save)
+        # Wall-clock timer: the launch does not bridge /clock, so a sim-time timer never fires
+        self.create_timer(5.0, self.periodic_save, clock=Clock())
         self.get_logger().info(f'Recording to {self.out_dir}. Drive the robot, Ctrl+C to stop.')
 
     def on_odom(self, msg):
         self.latest_odom = msg
 
     def on_status(self, msg):
-        t = self.get_clock().now().nanoseconds * 1e-9
+        # Wall clock: with no /clock bridged, sim time stays at 0 and every status row would read t=0
+        t = Clock().now().nanoseconds * 1e-9
         self.state = int(msg.tracking_state)
         self.map_id = int(msg.map_id)
         self.status.writerow([f'{t:.3f}', self.state, self.map_id])
@@ -112,6 +115,11 @@ class SlamEvalRecorder(Node):
         self.n_pairs += 1
 
     def on_cloud(self, msg):
+        # Before a map reset replaces the cloud, write the old map so its points are not lost
+        if self.cloud_dirty and self.cloud_map_id is not None and self.map_id != self.cloud_map_id:
+            self.save_map()
+        if msg.width * msg.height == 0 and self.cloud_map_id == self.map_id and self.latest_cloud is not None:
+            return  # never overwrite a saved map with an empty cloud
         self.latest_cloud = msg
         self.cloud_map_id = self.map_id
         self.cloud_dirty = True
@@ -121,6 +129,9 @@ class SlamEvalRecorder(Node):
             return
         pts = point_cloud2.read_points(self.latest_cloud, field_names=('x', 'y', 'z'), skip_nans=True)
         rows = [(float(p[0]), float(p[1]), float(p[2])) for p in pts]
+        if not rows:
+            self.cloud_dirty = False
+            return
         name = f'map_points_map{self.cloud_map_id}.ply'
         with open(os.path.join(self.out_dir, name), 'w') as f:
             f.write('ply\nformat ascii 1.0\n')

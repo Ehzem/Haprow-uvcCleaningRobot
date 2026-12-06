@@ -4,59 +4,59 @@
     <static>true</static>
     <link name="panels">
       <visual name="back_wall_tiles_visual">
-        <pose>0 3.07 1.25 0 0 0</pose>
-        <geometry><box><size>8.36 0.02 2.50</size></box></geometry>
+        <pose>0.1435 2.826 1.25 0 0 0</pose>
+        <geometry><box><size>8.113 0.02 2.50</size></box></geometry>
         <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
           <albedo_map>model://theatre_textures/materials/textures/wall_tiles.png</albedo_map>
           <roughness>0.82</roughness>
         </metal></pbr></material>
       </visual>
       <collision name="back_wall_tiles_collision">
-        <pose>0 3.07 1.25 0 0 0</pose>
-        <geometry><box><size>8.36 0.02 2.50</size></box></geometry>
+        <pose>0.1435 2.826 1.25 0 0 0</pose>
+        <geometry><box><size>8.113 0.02 2.50</size></box></geometry>
       </collision>
 
       <visual name="left_wall_tiles_visual">
-        <pose>-4.17 0 1.25 0 0 0</pose>
-        <geometry><box><size>0.02 6.12 2.50</size></box></geometry>
+        <pose>-3.901 -0.131 1.25 0 0 0</pose>
+        <geometry><box><size>0.02 5.938 2.50</size></box></geometry>
         <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
           <albedo_map>model://theatre_textures/materials/textures/wall_tiles_side.png</albedo_map>
           <roughness>0.82</roughness>
         </metal></pbr></material>
       </visual>
       <collision name="left_wall_tiles_collision">
-        <pose>-4.17 0 1.25 0 0 0</pose>
-        <geometry><box><size>0.02 6.12 2.50</size></box></geometry>
+        <pose>-3.901 -0.131 1.25 0 0 0</pose>
+        <geometry><box><size>0.02 5.938 2.50</size></box></geometry>
       </collision>
 
       <visual name="right_wall_tiles_visual">
-        <pose>4.17 0 1.25 0 0 0</pose>
-        <geometry><box><size>0.02 6.12 2.50</size></box></geometry>
+        <pose>4.188 -0.131 1.25 0 0 0</pose>
+        <geometry><box><size>0.02 5.938 2.50</size></box></geometry>
         <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
           <albedo_map>model://theatre_textures/materials/textures/wall_tiles_side.png</albedo_map>
           <roughness>0.82</roughness>
         </metal></pbr></material>
       </visual>
       <collision name="right_wall_tiles_collision">
-        <pose>4.17 0 1.25 0 0 0</pose>
-        <geometry><box><size>0.02 6.12 2.50</size></box></geometry>
+        <pose>4.188 -0.131 1.25 0 0 0</pose>
+        <geometry><box><size>0.02 5.938 2.50</size></box></geometry>
       </collision>
 
       <visual name="front_left_wall_tiles_visual">
-        <pose>-2.475 -3.07 1.25 0 0 0</pose>
-        <geometry><box><size>3.41 0.02 2.50</size></box></geometry>
+        <pose>-2.3315 -3.088 1.25 0 0 0</pose>
+        <geometry><box><size>3.163 0.02 2.50</size></box></geometry>
         <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
           <albedo_map>model://theatre_textures/materials/textures/wall_tiles_front.png</albedo_map>
           <roughness>0.82</roughness>
         </metal></pbr></material>
       </visual>
       <collision name="front_left_wall_tiles_collision">
-        <pose>-2.475 -3.07 1.25 0 0 0</pose>
-        <geometry><box><size>3.41 0.02 2.50</size></box></geometry>
+        <pose>-2.3315 -3.088 1.25 0 0 0</pose>
+        <geometry><box><size>3.163 0.02 2.50</size></box></geometry>
       </collision>
 
       <visual name="front_right_wall_tiles_visual">
-        <pose>2.475 -3.07 1.25 0 0 0</pose>
+        <pose>2.475 -3.088 1.25 0 0 0</pose>
         <geometry><box><size>3.41 0.02 2.50</size></box></geometry>
         <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
           <albedo_map>model://theatre_textures/materials/textures/wall_tiles_front.png</albedo_map>
@@ -64,12 +64,12 @@
         </metal></pbr></material>
       </visual>
       <collision name="front_right_wall_tiles_collision">
-        <pose>2.475 -3.07 1.25 0 0 0</pose>
+        <pose>2.475 -3.088 1.25 0 0 0</pose>
         <geometry><box><size>3.41 0.02 2.50</size></box></geometry>
       </collision>
 
       <visual name="front_header_tiles_visual">
-        <pose>0 -3.07 2.35 0 0 0</pose>
+        <pose>0 -3.088 2.35 0 0 0</pose>
         <geometry><box><size>1.46 0.02 0.30</size></box></geometry>
         <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
           <albedo_map>model://theatre_textures/materials/textures/wall_tiles_header.png</albedo_map>
@@ -77,13 +77,13 @@
         </metal></pbr></material>
       </visual>
       <collision name="front_header_tiles_collision">
-        <pose>0 -3.07 2.35 0 0 0</pose>
+        <pose>0 -3.088 2.35 0 0 0</pose>
         <geometry><box><size>1.46 0.02 0.30</size></box></geometry>
       </collision>
 
       <visual name="right_wall_steel_band_visual">
-        <pose>4.16 0 0.45 0 0 0</pose>
-        <geometry><box><size>0.01 6.12 0.90</size></box></geometry>
+        <pose>4.16 -0.131 0.45 0 0 0</pose>
+        <geometry><box><size>0.01 5.938 0.90</size></box></geometry>
         <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
           <albedo_map>model://theatre_textures/materials/textures/steel_panel.png</albedo_map>
           <roughness>0.36</roughness>
@@ -91,8 +91,8 @@
         </metal></pbr></material>
       </visual>
       <collision name="right_wall_steel_band_collision">
-        <pose>4.16 0 0.45 0 0 0</pose>
-        <geometry><box><size>0.01 6.12 0.90</size></box></geometry>
+        <pose>4.16 -0.131 0.45 0 0 0</pose>
+        <geometry><box><size>0.01 5.938 0.90</size></box></geometry>
       </collision>
     <visual name="floor_vinyl_visual">
         <pose>0 0 0.002 0 0 0</pose>
