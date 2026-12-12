@@ -402,3 +402,11 @@ and [UVC description](../src/yahboom_rosmaster/uvc_robot_description/README.md).
 - [ROS/Gazebo version pairing](https://gazebosim.org/docs/harmonic/ros_installation/)
 - [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
 - [GitHub collaborator access](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository)
+
+
+## Theatre mapping with RTAB-Map
+
+The Option C workflow uses the UVC robot's stereo cameras and simulated wheel
+encoders. It saves an RTAB-Map database, and the benchmark exports a 2D
+occupancy map and compares localization against Gazebo ground truth. See the
+[mapping and accuracy workflow](../src/yahboom_rosmaster/uvc_option_c/README.md#measure-map-and-localization-accuracy).

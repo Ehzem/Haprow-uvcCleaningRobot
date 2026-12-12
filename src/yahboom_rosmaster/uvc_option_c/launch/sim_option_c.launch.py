@@ -13,7 +13,7 @@ from launch import LaunchDescription
 from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import IfElseSubstitution, LaunchConfiguration
 from launch_ros.actions import Node
 
 
@@ -23,6 +23,8 @@ def generate_launch_description():
     gz_package = get_package_share_directory('ros_gz_sim')
     description_package = get_package_share_directory('uvc_robot_description')
     world = os.path.join(package, 'worlds', 'operating_theatre_textured.world')
+    headless = LaunchConfiguration('headless')
+    rendering = IfElseSubstitution(headless, if_value='--headless-rendering ')
     args = [
         DeclareLaunchArgument('headless', default_value='false'),
         DeclareLaunchArgument('use_rviz', default_value='true'),
@@ -36,12 +38,12 @@ def generate_launch_description():
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(package, 'models')),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(gz_package, 'launch/gz_sim.launch.py')),
-            launch_arguments={'gz_args': ['-r -s -v 3 ', world]}.items(),
+            launch_arguments={'gz_args': [rendering, '-r -s -v 3 ', world]}.items(),
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(gz_package, 'launch/gz_sim.launch.py')),
             launch_arguments={'gz_args': '-g'}.items(),
-            condition=UnlessCondition(LaunchConfiguration('headless')),
+            condition=UnlessCondition(headless),
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(

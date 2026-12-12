@@ -47,6 +47,9 @@ def setup(context):
     localization = LaunchConfiguration('localization').perform(context).lower() == 'true'
     live_grid = LaunchConfiguration('live_grid').perform(context).lower() == 'true'
     db = os.path.expanduser(LaunchConfiguration('database_path').perform(context))
+    if localization and not Path(db).is_file():
+        raise RuntimeError(f'Localization requires an existing mapping database: {db}')
+    Path(db).parent.mkdir(parents=True, exist_ok=True)
     pkg = get_package_share_directory('uvc_option_c')
 
     wheel = Node(
@@ -59,6 +62,7 @@ def setup(context):
         output='screen',
         parameters=[COMMON, {
             'odom_frame_id': 'odom',
+            'approx_sync': False,             # pair only the same simulated exposure
             'publish_tf': False,               # the EKF owns odom -> base_footprint
             'publish_null_when_lost': False,   # do not feed zero motion to the EKF
             'Odom/Strategy': '0',              # 0 = Frame-to-Map (F2M)
@@ -85,6 +89,7 @@ def setup(context):
 
     slam = {
         'subscribe_stereo': False,
+        'subscribe_depth': False,
         'subscribe_rgbd': True,          # synced stereo pair from stereo_sync (left + right)
         'rgbd_cameras': 1,
         'subscribe_odom': True,
@@ -92,7 +97,6 @@ def setup(context):
         'map_frame_id': 'map',
         'publish_tf': True,
         'database_path': db,
-        'queue_size': 30,
         'sync_queue_size': 30,
         'topic_queue_size': 10,
         'approx_sync_max_interval': 0.05,

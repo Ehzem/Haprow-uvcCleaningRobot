@@ -64,3 +64,60 @@ Localization against a saved map: `slam_option_c.launch.py localization:=true`.
 Plain grey walls give stereo no texture to match, so disparity was wrong or missing
 and the cloud smeared into curved fans. `models/operating_theatre_textures` adds
 visual-only textured panels in front of the walls and on the floor (no collisions).
+
+## Measure map and localization accuracy
+
+Use ROS Jazzy on the desktop or the rebuilt workspace Docker image. For a native
+setup, install the SLAM and evaluation dependencies and rebuild the overlay.
+
+```bash
+sudo apt install ros-jazzy-rtabmap-ros python3-scipy
+cd ~/addison_ws
+source /opt/ros/jazzy/setup.bash
+colcon --log-base .native-log build --build-base .native-build --install-base .native-install \
+  --packages-select yahboom_rosmaster_gazebo uvc_robot_description uvc_option_c --symlink-install
+```
+
+Run these commands in every terminal to use the same Gazebo partition and ROS domain.
+
+```bash
+cd ~/addison_ws/src/yahboom_rosmaster/uvc_option_c/scripts
+source ./uvc_env.sh
+```
+
+1. Start the mapping recorder with
+   `ros2 run uvc_option_c benchmark_slam.py mapping /tmp/theatre-mapping`.
+   In another terminal run `./run1_mapping.sh --live-grid`. Keep the robot
+   stationary until the first map appears so the benchmark can anchor the map
+   frame to Gazebo at the start. Drive with
+   `ros2 run uvc_robot_description uvc_keyboard --linear-speed 0.10 --angular-speed 0.20`.
+   Make a loop with views of the walls, then return to the start facing the
+   original direction. Wait for the map to update. Stop the recorder with Ctrl-C
+   while SLAM is still active, then press Enter in the mapping terminal to save
+   the database and export the 3D cloud.
+2. For an independent localization run, close the simulator from run 1 and
+   restart it with `ros2 launch uvc_option_c sim_option_c.launch.py`. Start
+   `ros2 run uvc_option_c benchmark_slam.py localization /tmp/theatre-localization --mapping-report /tmp/theatre-mapping/report.json`
+   in another terminal. Run `./run2_localization.sh` against the saved map.
+   Start from a mapped view, drive a different route with the same keyboard
+   command, and revisit mapped locations. Stop the recorder with Ctrl-C, then
+   stop SLAM with `./stop_rtabmap.sh`. Use fresh output directory names for
+   additional trials.
+
+Each run writes `report.json` and `pose_errors.csv`. Mapping also saves the final
+observed grid as a Nav2-compatible `theatre.yaml` and `theatre.pgm` pair.
+Pose metrics include position
+RMSE, 95th percentile and maximum error in metres, and yaw RMSE in degrees.
+The recorder interpolates Gazebo truth at estimator timestamps with a maximum
+0.10 s gap between ground-truth samples. The mapping report fixes the
+map-to-world transform from the first matched pose. The localization run uses
+that same transform and excludes unlocalized updates. Raw wheel odometry and
+EKF odometry are aligned at their own first matched poses in each run to measure
+drift over the SLAM reporting interval. Compare their sample counts and time
+ranges alongside the errors.
+
+Mapping also reports the fraction of each of the six wall panels within 0.15 m
+of an occupied cell, plus median and 95th-percentile nearest occupied-cell
+distances. This measures wall coverage and placement on the live 2D grid.
+Furniture, ceiling geometry, and false occupied cells elsewhere in the room
+are outside that score. Use `--wall-tolerance` to change the threshold.

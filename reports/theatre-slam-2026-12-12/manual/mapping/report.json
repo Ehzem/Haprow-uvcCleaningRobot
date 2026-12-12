@@ -1,0 +1,84 @@
+{
+  "mode": "mapping",
+  "map_to_world_xy_yaw_rad": [
+    -0.00297993303170635,
+    -0.004618068740902005,
+    0.0008864606186417268
+  ],
+  "ground_truth_samples": 54530,
+  "pre_localization_updates": 0,
+  "pose": {
+    "slam": {
+      "matched_samples": 72,
+      "received_samples": 72,
+      "first_sim_s": 102.433,
+      "last_sim_s": 473.617,
+      "position_rmse_m": 0.2541390595677006,
+      "position_p95_m": 0.5078303704961666,
+      "position_max_m": 0.5081719300804506,
+      "yaw_rmse_deg": 3.556253582253733
+    },
+    "wheel": {
+      "matched_samples": 10917,
+      "received_samples": 11913,
+      "first_sim_s": 102.442,
+      "last_sim_s": 473.586,
+      "position_rmse_m": 2.2475145069906723,
+      "position_p95_m": 3.9614553205710483,
+      "position_max_m": 3.989219739020454,
+      "yaw_rmse_deg": 39.140225844281055
+    },
+    "ekf": {
+      "matched_samples": 10600,
+      "received_samples": 11595,
+      "first_sim_s": 102.442,
+      "last_sim_s": 473.586,
+      "position_rmse_m": 0.2094343243090727,
+      "position_p95_m": 0.3152470228028866,
+      "position_max_m": 0.31549796673836794,
+      "yaw_rmse_deg": 2.965064907369931
+    }
+  },
+  "map": {
+    "occupied_cells": 2099,
+    "tolerance_m": 0.15,
+    "walls": {
+      "left_panel": {
+        "reference_samples": 118,
+        "coverage_pct": 64.40677966101694,
+        "nearest_occupied_median_m": 0.08697691824332052,
+        "nearest_occupied_p95_m": 0.3485236697171641
+      },
+      "back_a_panel": {
+        "reference_samples": 92,
+        "coverage_pct": 57.608695652173914,
+        "nearest_occupied_median_m": 0.13129792325019674,
+        "nearest_occupied_p95_m": 0.35149202725979256
+      },
+      "back_b_panel": {
+        "reference_samples": 39,
+        "coverage_pct": 69.23076923076923,
+        "nearest_occupied_median_m": 0.031408004745695,
+        "nearest_occupied_p95_m": 0.4309803796134714
+      },
+      "right_panel": {
+        "reference_samples": 118,
+        "coverage_pct": 49.152542372881356,
+        "nearest_occupied_median_m": 0.17039231455793843,
+        "nearest_occupied_p95_m": 1.4191758848458658
+      },
+      "front_a_panel": {
+        "reference_samples": 62,
+        "coverage_pct": 8.064516129032258,
+        "nearest_occupied_median_m": 0.27930785997137153,
+        "nearest_occupied_p95_m": 0.4035763199072673
+      },
+      "front_b_panel": {
+        "reference_samples": 68,
+        "coverage_pct": 98.52941176470588,
+        "nearest_occupied_median_m": 0.029804604632529673,
+        "nearest_occupied_p95_m": 0.12495916034088374
+      }
+    }
+  }
+}

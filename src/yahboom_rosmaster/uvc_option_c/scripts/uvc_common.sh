@@ -12,7 +12,8 @@ start_sim() {
       echo "[uvc] simulation ready"; return; fi
     sleep 2
   done
-  echo "[uvc] WARNING: simulation not ready after 4 min, check $UVC_RUN_DIR/sim.log"
+  echo "[uvc] ERROR: simulation not ready, check $UVC_RUN_DIR/sim.log"
+  return 1
 }
 
 # Save RTAB-Map safely: SIGINT to the rtabmap process itself (ros2 launch would

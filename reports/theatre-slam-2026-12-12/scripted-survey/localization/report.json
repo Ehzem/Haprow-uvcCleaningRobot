@@ -1,0 +1,42 @@
+{
+  "mode": "localization",
+  "map_to_world_xy_yaw_rad": [
+    1.6490247652152057e-08,
+    -1.1949887032621792e-16,
+    3.28789866570108e-08
+  ],
+  "ground_truth_samples": 3116,
+  "pre_localization_updates": 1,
+  "pose": {
+    "slam": {
+      "matched_samples": 53,
+      "received_samples": 53,
+      "first_sim_s": 4.489,
+      "last_sim_s": 43.429,
+      "position_rmse_m": 0.016729541476658203,
+      "position_p95_m": 0.027001056562488635,
+      "position_max_m": 0.02735893583960412,
+      "yaw_rmse_deg": 0.6779459898265926
+    },
+    "wheel": {
+      "matched_samples": 1145,
+      "received_samples": 1297,
+      "first_sim_s": 4.522,
+      "last_sim_s": 43.418,
+      "position_rmse_m": 0.30961185710890476,
+      "position_p95_m": 0.3978306770366527,
+      "position_max_m": 0.3978306770366527,
+      "yaw_rmse_deg": 11.076242066854505
+    },
+    "ekf": {
+      "matched_samples": 1140,
+      "received_samples": 1240,
+      "first_sim_s": 4.522,
+      "last_sim_s": 43.418,
+      "position_rmse_m": 0.05898999661957864,
+      "position_p95_m": 0.12566512452361778,
+      "position_max_m": 0.12609179568841516,
+      "yaw_rmse_deg": 2.524215362910044
+    }
+  }
+}

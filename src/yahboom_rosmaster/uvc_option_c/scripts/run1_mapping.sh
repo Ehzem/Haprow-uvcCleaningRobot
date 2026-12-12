@@ -22,7 +22,7 @@ LIVE_RVIZ="$HERE/../config/uvc_option_c_live_grid.rviz"
 if rtabmap_running; then echo "[uvc] RTAB-Map is already running. Stop it first: $HERE/stop_rtabmap.sh"; exit 1; fi
 STAMP=$(date +%Y%m%d_%H%M%S)
 DB="$HOME/.ros/uvc_map_${STAMP}.db"
-OUT="$HOME/addison_ws/coverage_backup/uvc_map_${STAMP}"
+OUT="$UVC_WORKSPACE/coverage_backup/uvc_map_${STAMP}"
 [ -e "$DB" ] && { echo "[uvc] $DB exists, refusing to overwrite"; exit 1; }
 
 if $LIVE_GRID; then
